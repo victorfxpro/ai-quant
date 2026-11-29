@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0.0",
+  "name": "Invalid Strategy",
+  "description": "Contains unsupported configuration",
+  "market_universe": {
+    "market_type": "stock",
+    "symbols": ["AAPL"],
+    "provider": "unknown_provider",
+    "timeframe": "10d"
+  },
+  "entry_rule_groups": [
+    {
+      "logic": "AND",
+      "conditions": [
+        {
+          "left": {"kind": "indicator", "name": "unsupported_indicator", "params": {}},
+          "operator": "invalid_operator",
+          "right": {"kind": "number", "value": 1}
+        }
+      ],
+      "groups": []
+    }
+  ],
+  "exit_rule_groups": [
+    {
+      "logic": "AND",
+      "conditions": [
+        {
+          "left": {"kind": "price", "field": "close"},
+          "operator": "lt",
+          "right": {"kind": "number", "value": 1}
+        }
+      ],
+      "groups": []
+    }
+  ],
+  "indicators": [
+    {"kind": "indicator", "name": "unsupported_indicator", "params": {}}
+  ],
+  "risk_config": {
+    "settings": {
+      "unsupported_risk_setting": true
+    }
+  },
+  "portfolio_config": {
+    "max_positions": 1,
+    "rebalance": false,
+    "allocation_mode": "equal_weight"
+  },
+  "execution_config": {
+    "mode": "backtest",
+    "allow_short": false,
+    "fees_bps": 10,
+    "slippage_bps": 5
+  },
+  "metadata": {
+    "author": "spec-kit"
+  }
+}

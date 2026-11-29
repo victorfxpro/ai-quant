@@ -1,0 +1,25 @@
+{
+  "name": "ai-quant-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "node --test tests/pages/home.test.js tests/pages/shell.test.js tests/pages/markets.test.js tests/pages/providers.test.js tests/pages/strategies.test.js tests/pages/ai-builder.test.js tests/pages/backtests.test.js tests/pages/optimization.test.js tests/pages/walk-forward.test.js tests/pages/paper-trading.test.js tests/pages/orders.test.js tests/pages/positions.test.js tests/pages/dashboard.test.js tests/pages/portfolio.test.js"
+  },
+  "dependencies": {
+    "next": "15.0.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "typescript": "5.6.3",
+    "@types/node": "22.9.0",
+    "@types/react": "18.3.12",
+    "@types/react-dom": "18.3.1",
+    "tailwindcss": "3.4.14",
+    "postcss": "8.4.49",
+    "autoprefixer": "10.4.20"
+  }
+}

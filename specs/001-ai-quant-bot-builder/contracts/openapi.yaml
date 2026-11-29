@@ -1,0 +1,373 @@
+openapi: 3.1.0
+info:
+  title: Personal AI Quant Trading MVP API
+  version: 1.0.0
+  description: >-
+    Local-first single-user REST API for provider configuration, strategy management,
+    AI-assisted strategy workflows, backtesting, optimization, walk-forward analysis,
+    and paper trading simulation.
+servers:
+  - url: http://localhost:8000
+paths:
+  /health:
+    get:
+      summary: Health check
+      responses:
+        '200':
+          description: Service healthy
+  /settings:
+    get:
+      summary: List local settings
+      responses:
+        '200':
+          description: Settings returned
+    put:
+      summary: Update local settings
+      responses:
+        '200':
+          description: Settings updated
+  /providers:
+    get:
+      summary: List provider configurations and capabilities
+      responses:
+        '200':
+          description: Providers returned
+    post:
+      summary: Create or update provider configuration
+      responses:
+        '200':
+          description: Provider configuration saved
+  /markets/search:
+    get:
+      summary: Search normalized symbols
+      parameters:
+        - in: query
+          name: query
+          required: true
+          schema:
+            type: string
+        - in: query
+          name: market_type
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Matching symbols returned
+  /markets/metadata:
+    get:
+      summary: Get normalized symbol metadata
+      responses:
+        '200':
+          description: Symbol metadata returned
+  /market-data/ohlcv:
+    get:
+      summary: Get OHLCV data for analysis and simulation
+      responses:
+        '200':
+          description: OHLCV data returned
+  /market-data/preview:
+    get:
+      summary: Preview market data sample
+      responses:
+        '200':
+          description: Market preview returned
+  /strategies:
+    get:
+      summary: List strategies
+      responses:
+        '200':
+          description: Strategies returned
+    post:
+      summary: Create a strategy
+      responses:
+        '201':
+          description: Strategy created
+  /strategies/{id}:
+    get:
+      summary: Get strategy detail
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Strategy returned
+    put:
+      summary: Update strategy
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Strategy updated
+    delete:
+      summary: Delete strategy
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '204':
+          description: Strategy deleted
+  /strategies/{id}/duplicate:
+    post:
+      summary: Duplicate strategy
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '201':
+          description: Strategy duplicated
+  /strategies/{id}/export:
+    get:
+      summary: Export strategy definition
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Strategy exported
+  /strategies/import:
+    post:
+      summary: Import strategy definition
+      responses:
+        '201':
+          description: Strategy imported
+  /strategies/validate:
+    post:
+      summary: Validate strategy payload
+      responses:
+        '200':
+          description: Validation result returned
+  /ai/generate-strategy:
+    post:
+      summary: Generate strategy JSON from natural language
+      responses:
+        '200':
+          description: AI strategy proposal returned
+  /ai/explain-strategy:
+    post:
+      summary: Explain a strategy in plain language
+      responses:
+        '200':
+          description: Strategy explanation returned
+  /ai/improve-strategy:
+    post:
+      summary: Suggest post-backtest strategy improvements
+      responses:
+        '200':
+          description: Improvement suggestions returned
+  /ai/generate-variants:
+    post:
+      summary: Generate strategy variants
+      responses:
+        '200':
+          description: Strategy variants returned
+  /backtests/run:
+    post:
+      summary: Run a backtest
+      responses:
+        '202':
+          description: Backtest accepted
+  /backtests:
+    get:
+      summary: List backtests
+      responses:
+        '200':
+          description: Backtests returned
+  /backtests/{id}:
+    get:
+      summary: Get backtest result
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Backtest detail returned
+  /optimization/run:
+    post:
+      summary: Run optimization
+      responses:
+        '202':
+          description: Optimization accepted
+  /optimization:
+    get:
+      summary: List optimization runs
+      responses:
+        '200':
+          description: Optimization runs returned
+  /optimization/{id}:
+    get:
+      summary: Get optimization result
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Optimization detail returned
+  /walk-forward/run:
+    post:
+      summary: Run walk-forward analysis
+      responses:
+        '202':
+          description: Walk-forward run accepted
+  /walk-forward:
+    get:
+      summary: List walk-forward runs
+      responses:
+        '200':
+          description: Walk-forward runs returned
+  /walk-forward/{id}:
+    get:
+      summary: Get walk-forward result
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Walk-forward detail returned
+  /paper-accounts:
+    get:
+      summary: List paper accounts
+      responses:
+        '200':
+          description: Paper accounts returned
+    post:
+      summary: Create paper account
+      responses:
+        '201':
+          description: Paper account created
+  /paper-bots:
+    get:
+      summary: List paper bots
+      responses:
+        '200':
+          description: Paper bots returned
+    post:
+      summary: Create paper bot
+      responses:
+        '201':
+          description: Paper bot created
+  /paper-bots/{id}:
+    get:
+      summary: Get paper bot detail
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Paper bot detail returned
+  /paper-bots/{id}/start:
+    post:
+      summary: Start paper bot
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Paper bot started
+  /paper-bots/{id}/pause:
+    post:
+      summary: Pause paper bot
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Paper bot paused
+  /paper-bots/{id}/resume:
+    post:
+      summary: Resume paper bot
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Paper bot resumed
+  /paper-bots/{id}/stop:
+    post:
+      summary: Stop paper bot
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Paper bot stopped
+  /paper-orders:
+    get:
+      summary: List paper orders
+      responses:
+        '200':
+          description: Paper orders returned
+  /paper-positions:
+    get:
+      summary: List paper positions
+      responses:
+        '200':
+          description: Paper positions returned
+  /portfolio:
+    get:
+      summary: Get current portfolio state derived from local paper trading and strategy analysis records
+      responses:
+        '200':
+          description: Portfolio state returned
+  /bot-logs:
+    get:
+      summary: List bot logs
+      responses:
+        '200':
+          description: Bot logs returned
+components:
+  schemas:
+    StrategyPayload:
+      type: object
+      description: Versioned strategy schema payload
+    BacktestRun:
+      type: object
+      description: Backtest request and result summary
+    OptimizationRun:
+      type: object
+      description: Optimization request and result summary
+    WalkForwardRun:
+      type: object
+      description: Walk-forward request and result summary
+    PaperBot:
+      type: object
+      description: Simulated paper bot detail
